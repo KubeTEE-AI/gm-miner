@@ -24,6 +24,7 @@ pub mod provider;
 pub mod ratls;
 pub mod report_data;
 mod strict_json;
+pub mod tdx_pck_metadata;
 pub mod tee_evidence;
 pub mod upstream_proxy;
 
