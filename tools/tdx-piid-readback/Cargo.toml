@@ -1,0 +1,53 @@
+# Standalone on purpose (its own workspace root and lockfile): this tool is the
+# only place the cross-repository KubeTEE verifier policy crate is linked, so the
+# miner workspace manifest, its Cargo.lock and its `cargo deny` source policy
+# (unknown-git = deny) stay exactly as they are. Nothing here ships in the miner
+# image.
+[workspace]
+
+[package]
+name = "tdx-piid-readback"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "Apache-2.0"
+publish = false
+description = "Verify a live Intel TDX quote and require a signed, active platform-instance pin"
+
+[[bin]]
+name = "read_back_tdx_piid"
+path = "src/main.rs"
+# The integration test includes src/main.rs by path so it can reach the
+# test-only synthetic-key entry point; a second unit-test harness adds nothing.
+test = false
+
+# Versions and features mirror the miner workspace so the types shared with
+# gm-miner-attestd (dcap-qvl claims and collateral) resolve to one crate version.
+[dependencies]
+anyhow = "1.0"
+base64 = "0.23"
+chrono = { version = "0.4", default-features = false, features = ["serde", "clock", "std"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+dcap-qvl = { version = "0.6.1", default-features = false, features = ["std", "report", "ring", "default-x509"] }
+gm-miner-attestd = { path = "../../attestd" }
+hex = "0.4"
+kubetee-attestation-verifier = { path = "../../../kubetee-attestation-verifier" }
+serde_json = "1.0"
+sha2 = "0.11"
+
+[dev-dependencies]
+ed25519-dalek = { version = "3.0", features = ["rand_core", "zeroize"] }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "deny"
+panic_in_result_fn = "deny"
+unimplemented = "deny"
+allow_attributes = "deny"
+dbg_macro = "deny"
+todo = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+exit = "deny"
