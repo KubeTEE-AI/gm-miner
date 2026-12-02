@@ -1,0 +1,63 @@
+name: CVM smoke-test image only
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  SOURCE_COMMIT: 3a3d787b684d804eaa53024f107ae5e19e6e4496
+  TEST_IMAGE_REF: ghcr.io/kubetee-ai/gm-miner:cvm-smoke-3a3d787
+
+jobs:
+  build:
+    name: Build only the temporary CVM test image
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the exact reviewed source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+          persist-credentials: false
+
+      - name: Verify the source identity
+        run: test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e  # v4.3.0
+
+      - name: Log in to GHCR
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f  # v4.6.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push only the test tag
+        id: build
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a  # v7.3.0
+        with:
+          context: .
+          file: image/Dockerfile
+          push: true
+          provenance: false
+          build-args: |
+            GM_IMAGE_VERSION=pr430-cvm-smoke-3a3d787
+          tags: ${{ env.TEST_IMAGE_REF }}
+
+      - name: Record the immutable image reference
+        env:
+          IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
+          TEST_IMAGE_REF: ${{ env.TEST_IMAGE_REF }}
+        run: |
+          set -euo pipefail
+          REPOSITORY="${TEST_IMAGE_REF%:*}"
+          echo "## Temporary CVM smoke-test image" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source: $SOURCE_COMMIT" >> "$GITHUB_STEP_SUMMARY"
+          echo "Image: ${REPOSITORY}@${IMAGE_DIGEST}" >> "$GITHUB_STEP_SUMMARY"
+          echo "This is not a miner release or a registry image approval." >> "$GITHUB_STEP_SUMMARY"
+          echo "TEST_IMAGE_REF=${REPOSITORY}@${IMAGE_DIGEST}" >> "$GITHUB_ENV"
+          echo "Image: ${REPOSITORY}@${IMAGE_DIGEST}"
