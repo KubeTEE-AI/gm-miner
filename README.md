@@ -166,7 +166,10 @@ the canonical `deepseek-v4.1-flash` buyer product. KubeTEE's chat routes serve t
 `deepseek/deepseek-v4.1-flash-tee`, `deepseek/deepseek-v4.1-flash-1017-tee`,
 `moonshot/kimi-k3-tee`, `moonshot/kimi-k3.1-pro-tee` and
 `xiaomi/mimo-v2.6-pro-ultraspeed-tee`, and their ordinary siblings through the
-catalog's explicit links. The precise model ids are listed in the
+catalog's explicit links. `llm.kubetee.ai` is renaming those models to
+`<name>-tee` (for example `z-ai/glm-5.3-tee`) one at a time, with no alias, so
+each KubeTEE route `kubetee/<name>` is replaced by `kubetee/<name>-tee` at that
+model's flip. The precise model ids are listed in the
 [miner model sourcing matrix](docs/provider-model-support.md). One model can have several such
 routes and none of them is canonical. Setting one of those keys is what makes the matching route
 available to you. A single worker can serve only one route per model, so run two workers to use

@@ -238,7 +238,7 @@ await_listener() {
 }
 
 kubetee_runtime() {
-  local container port ok=0 target='x-gm-upstream-model: z-ai/glm-5.3'
+  local container port ok=0 target='x-gm-upstream-model: z-ai/glm-5.3-tee'
   container="$(serve kubetee-runtime KUBETEE_API_KEY k)"
   port="$(docker port "${container}" 8080/tcp | head -n 1 | sed 's/.*://')"
   await_listener "${port}"
@@ -251,6 +251,10 @@ kubetee_runtime() {
       -H 'x-gm-request-id: kt-unreachable')" || ok=1
   expect_log "${container}" kt-unreachable \
     '"upstream_cluster":"kubetee_verify_proxy"' '"response_flags":"UF"' || ok=1
+  # The old gateway name passes the gate until its model's -tee flip.
+  expect "old name before its flip" 502 "envoy_upstream_error" \
+    "$(request "${port}" POST /v1/chat/completions -H 'x-gm-upstream-model: z-ai/glm-5.3' \
+      -H 'x-gm-request-id: kt-old-name')" || ok=1
   expect "unverified path" 501 "provider not configured" \
     "$(request "${port}" POST /v1/completions -H "${target}")" || ok=1
   docker stop "${container}" >/dev/null

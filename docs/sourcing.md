@@ -55,19 +55,25 @@ explains the table and how to set each upstream up.
 | `zai/glm-5.3` | `engy/glm-5.3` | `api.engy.ai` | `--engy` |
 | `zai/glm-5.3-flash` | `engy/glm-5.3-flash` | `api.engy.ai` | `--engy` |
 | `zai/glm-5.2-tee` | `kubetee/z-ai/glm-5.2` | `llm.kubetee.ai` | `--kubetee` |
-| `zai/glm-5.3-flash-tee` | `kubetee/z-ai/glm-5.3-flash` | `llm.kubetee.ai` | `--kubetee` |
-| `zai/glm-5.3-tee` | `kubetee/z-ai/glm-5.3` | `llm.kubetee.ai` | `--kubetee` |
+| `zai/glm-5.3-flash-tee` | `kubetee/z-ai/glm-5.3-flash` | `llm.kubetee.ai` until its `-tee` flip | `--kubetee` |
+| `zai/glm-5.3-flash-tee` | `kubetee/z-ai/glm-5.3-flash-tee` | `llm.kubetee.ai` | `--kubetee` |
+| `zai/glm-5.3-tee` | `kubetee/z-ai/glm-5.3` | `llm.kubetee.ai` until its `-tee` flip | `--kubetee` |
+| `zai/glm-5.3-tee` | `kubetee/z-ai/glm-5.3-tee` | `llm.kubetee.ai` | `--kubetee` |
 | `minimax/h3` | `kubetee/minimax/h3` | retired by KubeTEE (2026-11-03) | `--kubetee` |
 | `minimax/h3` | `engy/MiniMax-H3` | `api.engy.ai` (`/v2/video_generation`) | `--engy` |
 | `qwen/qwen3.8-flash-next` | `kubetee/qwen/qwen3.8-flash-next` | retired by KubeTEE | `--kubetee` |
 | `deepseek/deepseek-v4-flash-0731` | `kubetee/deepseek/deepseek-v4-flash-0731` | retired by KubeTEE (2026-09-24) | `--kubetee` |
 | `deepseek/deepseek-v4.1-flash-tee` | `kubetee/deepseek/deepseek-v4.1-flash` | `llm.kubetee.ai` | `--kubetee` |
-| `deepseek/deepseek-v4.1-flash-1017-tee` | `kubetee/deepseek/deepseek-v4.1-flash-1017` | `llm.kubetee.ai` | `--kubetee` |
-| `moonshot/kimi-k3-tee` | `kubetee/moonshotai/kimi-k3` | `llm.kubetee.ai` | `--kubetee` |
-| `moonshot/kimi-k3.1-pro-tee` | `kubetee/moonshotai/kimi-k3.1-pro` | `llm.kubetee.ai` | `--kubetee` |
+| `deepseek/deepseek-v4.1-flash-1017-tee` | `kubetee/deepseek/deepseek-v4.1-flash-1017` | `llm.kubetee.ai` until its `-tee` flip | `--kubetee` |
+| `deepseek/deepseek-v4.1-flash-1017-tee` | `kubetee/deepseek/deepseek-v4.1-flash-1017-tee` | `llm.kubetee.ai` | `--kubetee` |
+| `moonshot/kimi-k3-tee` | `kubetee/moonshotai/kimi-k3` | `llm.kubetee.ai` until its `-tee` flip | `--kubetee` |
+| `moonshot/kimi-k3-tee` | `kubetee/moonshotai/kimi-k3-tee` | `llm.kubetee.ai` | `--kubetee` |
+| `moonshot/kimi-k3.1-pro-tee` | `kubetee/moonshotai/kimi-k3.1-pro` | `llm.kubetee.ai` until its `-tee` flip | `--kubetee` |
+| `moonshot/kimi-k3.1-pro-tee` | `kubetee/moonshotai/kimi-k3.1-pro-tee` | `llm.kubetee.ai` | `--kubetee` |
 | `mistral/mistral-large-4-tee` | `kubetee/mistralai/mistral-large-4` | retired by KubeTEE (2026-11-03) | `--kubetee` |
 | `ornith/ornith-1.5-397b-tee` | `kubetee/ornith/ornith-1.5-397b` | retired by KubeTEE (2026-11-03) | `--kubetee` |
-| `xiaomi/mimo-v2.6-pro-ultraspeed-tee` | `kubetee/xiaomi/mimo-v2.6-pro` | `llm.kubetee.ai` | `--kubetee` |
+| `xiaomi/mimo-v2.6-pro-ultraspeed-tee` | `kubetee/xiaomi/mimo-v2.6-pro` | `llm.kubetee.ai` until its `-tee` flip | `--kubetee` |
+| `xiaomi/mimo-v2.6-pro-ultraspeed-tee` | `kubetee/xiaomi/mimo-v2.6-pro-tee` | `llm.kubetee.ai` | `--kubetee` |
 | `bfl/flux.2-klein-4b` | `kubetee/black-forest-labs/flux.2-klein-4b` | `llm.kubetee.ai` | `--kubetee` |
 | `moonshot/kimi-k3` | `engy/kimi-k3` | `api.engy.ai` | `--engy` |
 | `moonshot/kimi-k3.1-pro` | `engy/kimi-k3.1-pro` | `api.engy.ai` | `--engy` |
@@ -82,6 +88,16 @@ explains the table and how to set each upstream up.
 | `zai/glm-5.3-flash-tee` | `near/z-ai/glm-5.3-flash` | `glm-5-3-flash.completions.near.ai` | `--near` |
 | `bfl/flux.2-klein-4b` | `near/black-forest-labs/FLUX.2-klein-4B` | `flux2-klein.completions.near.ai` | `--near` |
 | `bfl/flux.2-klein-4b` | `deepinfra/black-forest-labs/FLUX-2-klein-4b` | `api.deepinfra.com` | `--deepinfra` |
+
+**KubeTEE `-tee` gateway names (2026-12).** `llm.kubetee.ai` renames each TEE
+chat model to `<name>-tee`, one model at a time, with no alias: from a model's
+flip the old gateway name is refused. Each KubeTEE route therefore exists twice
+during the transition: `kubetee/<name>` serves until that model's flip, and
+`kubetee/<name>-tee` serves from it. The route id is the gateway model id; the
+worker sends it unchanged. Declaring a `-tee` route needs the registry to
+publish it first (`gmcli sources` lists it), and it can serve only once the
+gateway has flipped that model. The old routes are removed after the last
+flip.
 
 Source pairs that differ from their buyer are absent from the public catalog:
 they are dispatch targets, not products a buyer can request by name. The
@@ -272,8 +288,8 @@ gmcli declare-product --provider deepinfra --model Qwen/Qwen3.6-35B-A3B --discou
 gmcli declare-product --provider deepinfra --model Qwen/Qwen3.8-27B --discount-pct 5
 gmcli declare-product --provider deepinfra --model openai/gpt-oss-20b --discount-pct 5
 gmcli declare-product --provider kubetee --model z-ai/glm-5.2 --discount-pct 5
-gmcli declare-product --provider kubetee --model z-ai/glm-5.3 --discount-pct 5
-gmcli declare-product --provider kubetee --model z-ai/glm-5.3-flash --discount-pct 5
+gmcli declare-product --provider kubetee --model z-ai/glm-5.3-tee --discount-pct 5
+gmcli declare-product --provider kubetee --model z-ai/glm-5.3-flash-tee --discount-pct 5
 gmcli declare-product --provider kubetee --model deepseek/deepseek-v4.1-flash --discount-pct 5
 gmcli declare-product --provider kubetee --model black-forest-labs/flux.2-klein-4b --discount-pct 5
 gmcli declare-product --provider near --model z-ai/glm-5.3-flash --discount-pct 5
@@ -379,9 +395,13 @@ and measured registers (MRTD, MRCONFIGID, RTMR0-3) for each attested
 connection.
 
 The verifier serves only the chat models compiled into the image:
-`z-ai/glm-5.2`, `z-ai/glm-5.3`, `z-ai/glm-5.3-flash`,
-`deepseek/deepseek-v4.1-flash`, `deepseek/deepseek-v4.1-flash-1017`,
-`moonshotai/kimi-k3`, `moonshotai/kimi-k3.1-pro` and `xiaomi/mimo-v2.6-pro`. Envoy answers a chat request for any other KubeTEE model
+`z-ai/glm-5.3-tee`, `z-ai/glm-5.3-flash-tee`,
+`deepseek/deepseek-v4.1-flash-1017-tee`, `moonshotai/kimi-k3-tee`,
+`moonshotai/kimi-k3.1-pro-tee` and `xiaomi/mimo-v2.6-pro-tee`, and, until each
+model's gateway flip, their old names `z-ai/glm-5.3`, `z-ai/glm-5.3-flash`,
+`deepseek/deepseek-v4.1-flash-1017`, `moonshotai/kimi-k3`,
+`moonshotai/kimi-k3.1-pro` and `xiaomi/mimo-v2.6-pro`, plus `z-ai/glm-5.2` and
+`deepseek/deepseek-v4.1-flash`. Envoy answers a chat request for any other KubeTEE model
 with 400, and the verifier refuses a request whose body names a model other than
 the one selected. Image generation keeps its direct route. Its `GET /v1/models`
 answer is KubeTEE's own list narrowed to those chat models and the image model

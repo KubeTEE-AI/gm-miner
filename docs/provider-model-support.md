@@ -110,8 +110,8 @@ their presence here does not establish registry admission.
 | `DeepSeek V4 Flash 0731 TEE` | Chutes: `chutes/deepseek-ai/DeepSeek-V4-Flash-0731-TEE` (`--chutes`) |
 | `DeepSeek V4.1 Flash` | DeepInfra: `deepinfra/deepseek-ai/DeepSeek-V4.1-Flash` (`--deepinfra`); Engy: `engy/deepseek-v4.1-flash` (`--engy`); KubeTEE (TEE sibling): `kubetee/deepseek/deepseek-v4.1-flash` (`--kubetee`) |
 | `DeepSeek V4.1 Flash TEE` | KubeTEE: `kubetee/deepseek/deepseek-v4.1-flash` (`--kubetee`) |
-| `DeepSeek V4.1 Flash 1017` | KubeTEE (TEE sibling): `kubetee/deepseek/deepseek-v4.1-flash-1017` (`--kubetee`) |
-| `DeepSeek V4.1 Flash 1017 TEE` | KubeTEE: `kubetee/deepseek/deepseek-v4.1-flash-1017` (`--kubetee`) |
+| `DeepSeek V4.1 Flash 1017` | KubeTEE (TEE sibling): `kubetee/deepseek/deepseek-v4.1-flash-1017-tee` (`--kubetee`; `kubetee/deepseek/deepseek-v4.1-flash-1017` until its gateway flip) |
+| `DeepSeek V4.1 Flash 1017 TEE` | KubeTEE: `kubetee/deepseek/deepseek-v4.1-flash-1017-tee` (`--kubetee`; `kubetee/deepseek/deepseek-v4.1-flash-1017` until its gateway flip) |
 | `FLUX.2 klein 4B` | DeepInfra: `deepinfra/black-forest-labs/FLUX-2-klein-4b` (`--deepinfra`); NEAR confidential inference (**disabled in catalog**): `near/black-forest-labs/FLUX.2-klein-4B` (`--near`); KubeTEE (**disabled in catalog**): `kubetee/black-forest-labs/flux.2-klein-4b` (`--kubetee`) |
 | `Gemini 3.1 Flash Image` | Google native `generateContent`: `gemini/gemini-3.1-flash-image` (`--google`) |
 | `Gemini 3.1 Flash Lite` | Google: `gemini/gemini-3.1-flash-lite` (`--google`) |
@@ -125,10 +125,10 @@ their presence here does not establish registry admission.
 | `GLM-5.1 TEE` | Chutes: `chutes/zai-org/GLM-5.1-TEE` (`--chutes`) |
 | `GLM-5.2` | Z.ai API: `zai/glm-5.2` (`--zai`); DeepInfra: `deepinfra/zai-org/GLM-5.2` (`--deepinfra`); Engy: `engy/glm-5.2` (`--engy`); Moonmath ZRO: `moonmath/glm-5.2` (`--moonmath`); Chutes (TEE sibling): `chutes/zai-org/GLM-5.2-TEE` (`--chutes`); KubeTEE (TEE sibling): `kubetee/z-ai/glm-5.2` (`--kubetee`) |
 | `GLM-5.2 TEE` | Chutes: `chutes/zai-org/GLM-5.2-TEE` (`--chutes`); KubeTEE: `kubetee/z-ai/glm-5.2` (`--kubetee`) |
-| `GLM-5.3` | Z.ai API: `zai/glm-5.3` (`--zai`); Engy: `engy/glm-5.3` (`--engy`); DeepInfra: `deepinfra/zai-org/GLM-5.3` (`--deepinfra`); KubeTEE (TEE sibling): `kubetee/z-ai/glm-5.3` (`--kubetee`) |
-| `GLM-5.3 TEE` | KubeTEE: `kubetee/z-ai/glm-5.3` (`--kubetee`) |
-| `GLM-5.3-Flash` | Z.ai API: `zai/glm-5.3-flash` (`--zai`); Engy: `engy/glm-5.3-flash` (`--engy`); DeepInfra: `deepinfra/zai-org/GLM-5.3-Flash` (`--deepinfra`); KubeTEE (TEE sibling): `kubetee/z-ai/glm-5.3-flash` (`--kubetee`) |
-| `GLM-5.3-Flash TEE` | KubeTEE: `kubetee/z-ai/glm-5.3-flash` (`--kubetee`); NEAR confidential inference: `near/z-ai/glm-5.3-flash` (`--near`) |
+| `GLM-5.3` | Z.ai API: `zai/glm-5.3` (`--zai`); Engy: `engy/glm-5.3` (`--engy`); DeepInfra: `deepinfra/zai-org/GLM-5.3` (`--deepinfra`); KubeTEE (TEE sibling): `kubetee/z-ai/glm-5.3-tee` (`--kubetee`; `kubetee/z-ai/glm-5.3` until its gateway flip) |
+| `GLM-5.3 TEE` | KubeTEE: `kubetee/z-ai/glm-5.3-tee` (`--kubetee`; `kubetee/z-ai/glm-5.3` until its gateway flip) |
+| `GLM-5.3-Flash` | Z.ai API: `zai/glm-5.3-flash` (`--zai`); Engy: `engy/glm-5.3-flash` (`--engy`); DeepInfra: `deepinfra/zai-org/GLM-5.3-Flash` (`--deepinfra`); KubeTEE (TEE sibling): `kubetee/z-ai/glm-5.3-flash-tee` (`--kubetee`; `kubetee/z-ai/glm-5.3-flash` until its gateway flip) |
+| `GLM-5.3-Flash TEE` | KubeTEE: `kubetee/z-ai/glm-5.3-flash-tee` (`--kubetee`; `kubetee/z-ai/glm-5.3-flash` until its gateway flip); NEAR confidential inference: `near/z-ai/glm-5.3-flash` (`--near`) |
 | `GPT-5.4` | OpenAI API: `openai/gpt-5.4` (`--openai`); Azure OpenAI: ARM-verified transport |
 | `GPT-5.4 mini` | OpenAI API: `openai/gpt-5.4-mini` (`--openai`); Azure OpenAI: ARM-verified transport |
 | `GPT-5.4 nano` | OpenAI API: `openai/gpt-5.4-nano` (`--openai`); Azure OpenAI: ARM-verified transport |
@@ -144,12 +144,12 @@ their presence here does not establish registry admission.
 | `GPT-6.1 Terra` | OpenAI API: `openai/gpt-6.1-terra` (`--openai`); Azure OpenAI: ARM-verified transport |
 | `gpt-oss-20b` | DeepInfra: `deepinfra/openai/gpt-oss-20b` (`--deepinfra`); chat completions only |
 | `Kimi K2.6 TEE` | Chutes: `chutes/moonshotai/Kimi-K2.6-TEE` (`--chutes`) |
-| `Kimi K3` | Moonshot API: `moonshot/kimi-k3` (`--moonshot`); DeepInfra: `deepinfra/moonshotai/Kimi-K3` (`--deepinfra`); Engy: `engy/kimi-k3` (`--engy`); Moonmath ZRO: `moonmath/kimi-k3` (`--moonmath`); Chutes (TEE sibling): `chutes/moonshotai/Kimi-K3-TEE` (`--chutes`); KubeTEE (TEE sibling): `kubetee/moonshotai/kimi-k3` (`--kubetee`) |
-| `Kimi K3 TEE` | Chutes: `chutes/moonshotai/Kimi-K3-TEE` (`--chutes`); KubeTEE: `kubetee/moonshotai/kimi-k3` (`--kubetee`) |
-| `Kimi K3.1 Pro` | Moonshot API: `moonshot/kimi-k3.1-pro` (`--moonshot`); Engy: `engy/kimi-k3.1-pro` (`--engy`); KubeTEE (TEE sibling): `kubetee/moonshotai/kimi-k3.1-pro` (`--kubetee`) |
-| `Kimi K3.1 Pro TEE` | KubeTEE: `kubetee/moonshotai/kimi-k3.1-pro` (`--kubetee`) |
-| `MiMo V2.6 Pro Ultraspeed` | KubeTEE (TEE sibling): `kubetee/xiaomi/mimo-v2.6-pro` (`--kubetee`) |
-| `MiMo V2.6 Pro Ultraspeed TEE` | KubeTEE: `kubetee/xiaomi/mimo-v2.6-pro` (`--kubetee`) |
+| `Kimi K3` | Moonshot API: `moonshot/kimi-k3` (`--moonshot`); DeepInfra: `deepinfra/moonshotai/Kimi-K3` (`--deepinfra`); Engy: `engy/kimi-k3` (`--engy`); Moonmath ZRO: `moonmath/kimi-k3` (`--moonmath`); Chutes (TEE sibling): `chutes/moonshotai/Kimi-K3-TEE` (`--chutes`); KubeTEE (TEE sibling): `kubetee/moonshotai/kimi-k3-tee` (`--kubetee`; `kubetee/moonshotai/kimi-k3` until its gateway flip) |
+| `Kimi K3 TEE` | Chutes: `chutes/moonshotai/Kimi-K3-TEE` (`--chutes`); KubeTEE: `kubetee/moonshotai/kimi-k3-tee` (`--kubetee`; `kubetee/moonshotai/kimi-k3` until its gateway flip) |
+| `Kimi K3.1 Pro` | Moonshot API: `moonshot/kimi-k3.1-pro` (`--moonshot`); Engy: `engy/kimi-k3.1-pro` (`--engy`); KubeTEE (TEE sibling): `kubetee/moonshotai/kimi-k3.1-pro-tee` (`--kubetee`; `kubetee/moonshotai/kimi-k3.1-pro` until its gateway flip) |
+| `Kimi K3.1 Pro TEE` | KubeTEE: `kubetee/moonshotai/kimi-k3.1-pro-tee` (`--kubetee`; `kubetee/moonshotai/kimi-k3.1-pro` until its gateway flip) |
+| `MiMo V2.6 Pro Ultraspeed` | KubeTEE (TEE sibling): `kubetee/xiaomi/mimo-v2.6-pro-tee` (`--kubetee`; `kubetee/xiaomi/mimo-v2.6-pro` until its gateway flip) |
+| `MiMo V2.6 Pro Ultraspeed TEE` | KubeTEE: `kubetee/xiaomi/mimo-v2.6-pro-tee` (`--kubetee`; `kubetee/xiaomi/mimo-v2.6-pro` until its gateway flip) |
 | `MiniMax H3` | Engy: `engy/MiniMax-H3` (`--engy`, native async video API) |
 | `Mistral Nemo Instruct 2407 TEE` | Chutes: `chutes/unsloth/Mistral-Nemo-Instruct-2407-TEE` (`--chutes`) |
 | `Nano Banana 2.1` | Google native `generateContent`: `gemini/gemini-nano-banana-2.1` (`--google`) |
