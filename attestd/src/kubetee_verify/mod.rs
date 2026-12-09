@@ -60,8 +60,13 @@ pub const CHAT_COMPLETIONS: &str = "/v1/chat/completions";
 pub const MODELS: &str = "/v1/models";
 
 /// Every `KubeTEE` chat model gm sources, by the upstream id its route
-/// names (`kubetee/<id>` in `docs/sourcing.md`).
-pub const TARGETS: [&str; 8] = [
+/// names (`kubetee/<id>` in `docs/sourcing.md`). The id is also the gateway
+/// model the request carries; nothing maps one to the other.
+///
+/// The gateway renames each TEE model to `<name>-tee` with no alias, one model
+/// at a time. Until every live model has flipped, both names are targets; the
+/// old names are removed after the last flip.
+pub const TARGETS: [&str; 14] = [
     "z-ai/glm-5.2",
     "z-ai/glm-5.3",
     "z-ai/glm-5.3-flash",
@@ -70,6 +75,12 @@ pub const TARGETS: [&str; 8] = [
     "moonshotai/kimi-k3",
     "moonshotai/kimi-k3.1-pro",
     "xiaomi/mimo-v2.6-pro",
+    "z-ai/glm-5.3-tee",
+    "z-ai/glm-5.3-flash-tee",
+    "deepseek/deepseek-v4.1-flash-1017-tee",
+    "moonshotai/kimi-k3-tee",
+    "moonshotai/kimi-k3.1-pro-tee",
+    "xiaomi/mimo-v2.6-pro-tee",
 ];
 
 /// Image models the direct `/v1/images/generations` route serves. They are

@@ -462,6 +462,13 @@ static_resources:
                               ["moonshotai/kimi-k3"] = true,
                               ["moonshotai/kimi-k3.1-pro"] = true,
                               ["xiaomi/mimo-v2.6-pro"] = true,
+                              -- The gateway's -tee names; the old ones above go after the last flip.
+                              ["z-ai/glm-5.3-tee"] = true,
+                              ["z-ai/glm-5.3-flash-tee"] = true,
+                              ["deepseek/deepseek-v4.1-flash-1017-tee"] = true,
+                              ["moonshotai/kimi-k3-tee"] = true,
+                              ["moonshotai/kimi-k3.1-pro-tee"] = true,
+                              ["xiaomi/mimo-v2.6-pro-tee"] = true,
                             },
                           }
 

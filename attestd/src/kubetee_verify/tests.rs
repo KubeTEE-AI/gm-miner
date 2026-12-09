@@ -667,6 +667,98 @@ fn the_model_list_is_narrowed_to_the_chat_and_image_models() {
     );
 }
 
+/// The gateway's `-tee` rename (2026-12): each live gateway name, then the
+/// name it is renamed to. Production flips one model at a time with no alias,
+/// so both names are targets until the last flip; the old ones then go.
+const TEE_RENAMES: [(&str, &str); 6] = [
+    ("z-ai/glm-5.3", "z-ai/glm-5.3-tee"),
+    ("z-ai/glm-5.3-flash", "z-ai/glm-5.3-flash-tee"),
+    (
+        "deepseek/deepseek-v4.1-flash-1017",
+        "deepseek/deepseek-v4.1-flash-1017-tee",
+    ),
+    ("moonshotai/kimi-k3", "moonshotai/kimi-k3-tee"),
+    ("moonshotai/kimi-k3.1-pro", "moonshotai/kimi-k3.1-pro-tee"),
+    ("xiaomi/mimo-v2.6-pro", "xiaomi/mimo-v2.6-pro-tee"),
+];
+
+#[test]
+fn every_renamed_gateway_model_is_a_target_under_both_names() {
+    for (old, tee) in TEE_RENAMES {
+        assert!(TARGETS.contains(&old), "{old} must pass until its flip");
+        assert!(TARGETS.contains(&tee), "{tee} must pass before its flip");
+    }
+}
+
+#[test]
+fn only_live_gateway_names_gain_a_tee_sibling() {
+    // Not live on the production gateway, or not a chat model gm sources:
+    // none gets a `-tee` target, so the gate stays as closed as before.
+    for name in [
+        "z-ai/glm-5.2-tee",
+        "deepseek/deepseek-v4.1-flash-tee",
+        "qwen/qwen3.8-27b-tee",
+        "sentence-transformers/all-minilm-l6-v2-tee",
+        "black-forest-labs/flux.2-klein-4b-tee",
+    ] {
+        assert!(!TARGETS.contains(&name), "{name}");
+    }
+    let tee: Vec<_> = TARGETS.iter().filter(|t| t.ends_with("-tee")).collect();
+    assert_eq!(tee.len(), TEE_RENAMES.len());
+    for target in tee {
+        assert!(
+            TEE_RENAMES.iter().any(|(_, renamed)| renamed == target),
+            "{target} is not a rename of a live gateway name"
+        );
+    }
+}
+
+#[test]
+fn the_model_list_keeps_tee_names_beside_old_ones() {
+    let list = serde_json::json!({"object": "list", "data": [
+        {"id": "moonshotai/kimi-k3.1-pro-tee", "object": "model"},
+        {"id": "moonshotai/kimi-k3.1-pro", "object": "model"},
+        {"id": "qwen/qwen3.8-27b-tee", "object": "model"},
+        {"id": "z-ai/glm-5.2-tee", "object": "model"},
+        {"id": "z-ai/glm-5.3-tee", "object": "model"},
+    ]});
+    assert_eq!(
+        served_targets(&list)["data"],
+        serde_json::json!([
+            {"id": "moonshotai/kimi-k3.1-pro-tee", "object": "model"},
+            {"id": "moonshotai/kimi-k3.1-pro", "object": "model"},
+            {"id": "z-ai/glm-5.3-tee", "object": "model"},
+        ])
+    );
+}
+
+#[tokio::test]
+async fn a_source_route_reaches_the_gateway_as_the_model_it_names() {
+    // A route `kubetee/<id>` selects `<id>`, and `<id>` is the gateway model:
+    // there is no mapping table, so `kubetee/<name>-tee` reaches the gateway
+    // as `<name>-tee`. The old name still passes until its flip.
+    let (verifier, upstream) = serve(Evidence::Genuine, Chat::Served, limits()).await;
+    let selectors = [
+        "z-ai/glm-5.3-tee",
+        "moonshotai/kimi-k3.1-pro-tee",
+        "xiaomi/mimo-v2.6-pro-tee",
+        "moonshotai/kimi-k3.1-pro",
+    ];
+    for selector in selectors {
+        let (status, _) = round_trip(&verifier, selector).await;
+        assert_eq!(status, StatusCode::OK, "{selector}");
+    }
+    let bodies = upstream.chat_bodies.lock().unwrap();
+    let sent: Vec<String> = bodies
+        .iter()
+        .map(|body| {
+            let body: Value = serde_json::from_slice(body).unwrap();
+            body["model"].as_str().unwrap().to_owned()
+        })
+        .collect();
+    assert_eq!(sent, selectors);
+}
+
 #[test]
 fn the_upstream_request_carries_no_supplier_or_selector_header() {
     let request = Request::builder()
@@ -728,6 +820,8 @@ struct Upstream {
     chats: AtomicUsize,
     model_lists: AtomicUsize,
     chat_headers: Mutex<Vec<HeaderMap>>,
+    /// Every chat request body, as the gateway received it.
+    chat_bodies: Mutex<Vec<Bytes>>,
     /// Every attestation request's query, headers and body length.
     attestation_requests: Mutex<Vec<(String, HeaderMap, usize)>>,
 }
@@ -942,7 +1036,8 @@ async fn handle(
     upstream.chats.fetch_add(1, Ordering::SeqCst);
     let (parts, body) = request.into_parts();
     upstream.chat_headers.lock().unwrap().push(parts.headers);
-    body.collect().await.unwrap();
+    let body = body.collect().await.unwrap().to_bytes();
+    upstream.chat_bodies.lock().unwrap().push(body);
     chat_reply(upstream.chat)
         .await
         .ok_or_else(|| std::io::Error::other("dropped"))
@@ -962,6 +1057,7 @@ async fn serve(evidence: Evidence, chat: Chat, limits: Limits) -> (KubeteeVerifi
         chats: AtomicUsize::new(0),
         model_lists: AtomicUsize::new(0),
         chat_headers: Mutex::new(Vec::new()),
+        chat_bodies: Mutex::new(Vec::new()),
         attestation_requests: Mutex::new(Vec::new()),
     });
     let mut config =

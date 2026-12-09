@@ -956,6 +956,58 @@ fn kubetee_chat_gate_admits_exactly_the_verifier_targets() {
     }
 }
 
+/// The gateway renames every TEE model to `<name>-tee` with no alias, one
+/// model at a time. Until the last flip the gate passes both names; it does
+/// not open for names that are not live on the gateway.
+#[test]
+fn kubetee_chat_gate_passes_tee_names_beside_the_old_ones() {
+    let (status, _, stderr, rendered) = render_envoy([("KUBETEE_API_KEY", "kt-key")]);
+    assert!(status.success(), "render failed: {stderr}");
+    for model in [
+        "z-ai/glm-5.3-tee",
+        "z-ai/glm-5.3-flash-tee",
+        "deepseek/deepseek-v4.1-flash-1017-tee",
+        "moonshotai/kimi-k3-tee",
+        "moonshotai/kimi-k3.1-pro-tee",
+        "xiaomi/mimo-v2.6-pro-tee",
+        // An old name still passes until its model flips.
+        "moonshotai/kimi-k3.1-pro",
+    ] {
+        let lua = kubetee_request(&rendered, "/v1/chat/completions", Some(model));
+        assert_eq!(
+            lua.globals()
+                .get::<Option<String>>("response_status")
+                .expect("status"),
+            None,
+            "{model} must not be refused"
+        );
+        let headers = forwarded(&lua).expect("a -tee or old target selector is forwarded");
+        assert_eq!(
+            headers
+                .get::<Option<String>>("x-gm-upstream-model")
+                .expect("selector"),
+            Some(model.to_owned()),
+        );
+    }
+    for model in [
+        "z-ai/glm-5.2-tee",
+        "deepseek/deepseek-v4.1-flash-tee",
+        "qwen/qwen3.8-27b-tee",
+        "sentence-transformers/all-minilm-l6-v2-tee",
+        "Z-AI/GLM-5.3-TEE",
+    ] {
+        let lua = kubetee_request(&rendered, "/v1/chat/completions", Some(model));
+        assert_eq!(
+            lua.globals()
+                .get::<Option<String>>("response_status")
+                .expect("status")
+                .as_deref(),
+            Some("400"),
+            "{model}"
+        );
+    }
+}
+
 #[test]
 fn internal_headers_are_stripped_without_changing_provider_or_near_routing() {
     let (status, _, stderr, rendered) = render_envoy([

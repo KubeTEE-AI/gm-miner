@@ -2130,6 +2130,26 @@ mod tests {
     }
 
     #[test]
+    fn a_tee_kubetee_route_probes_the_gateway_model_it_names() {
+        // The KubeTEE gateway renames its models to `<name>-tee`; a route
+        // `kubetee/<name>-tee` must reach it as `<name>-tee`, unmapped.
+        let mut declared = HashMap::new();
+        declared.insert(
+            (Provider::Kubetee, "z-ai/glm-5.3-tee".to_owned()),
+            DeclaredOffer {
+                upstream_model: None,
+                is_offered: true,
+            },
+        );
+        let models = declared_models_for_provider(&declared, &Provider::Kubetee);
+        assert_eq!(models.len(), 1);
+        let probe = build_probe(Provider::Kubetee, &models[0], None);
+        assert_eq!(probe.path, "/v1/chat/completions");
+        assert_eq!(probe.body["model"], "z-ai/glm-5.3-tee");
+        assert_eq!(probe.model, "z-ai/glm-5.3-tee");
+    }
+
+    #[test]
     fn withdrawn_kubetee_routes_degrade_to_the_fallback() {
         let mut declared = std::collections::HashMap::new();
         declared.insert(
