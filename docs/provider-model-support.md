@@ -148,8 +148,6 @@ their presence here does not establish registry admission.
 | `Kimi K3 TEE` | Chutes: `chutes/moonshotai/Kimi-K3-TEE` (`--chutes`); KubeTEE: `kubetee/moonshotai/kimi-k3` (`--kubetee`) |
 | `Kimi K3.1 Pro` | Moonshot API: `moonshot/kimi-k3.1-pro` (`--moonshot`); Engy: `engy/kimi-k3.1-pro` (`--engy`); KubeTEE (TEE sibling): `kubetee/moonshotai/kimi-k3.1-pro` (`--kubetee`) |
 | `Kimi K3.1 Pro TEE` | KubeTEE: `kubetee/moonshotai/kimi-k3.1-pro` (`--kubetee`) |
-| `MiMo V2.6 Pro Ultraspeed` | KubeTEE (TEE sibling): `kubetee/xiaomi/mimo-v2.6-pro` (`--kubetee`) |
-| `MiMo V2.6 Pro Ultraspeed TEE` | KubeTEE: `kubetee/xiaomi/mimo-v2.6-pro` (`--kubetee`) |
 | `MiniMax H3` | Engy: `engy/MiniMax-H3` (`--engy`, native async video API) |
 | `Mistral Nemo Instruct 2407 TEE` | Chutes: `chutes/unsloth/Mistral-Nemo-Instruct-2407-TEE` (`--chutes`) |
 | `Nano Banana 2.1` | Google native `generateContent`: `gemini/gemini-nano-banana-2.1` (`--google`) |
