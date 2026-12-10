@@ -650,6 +650,7 @@ fn the_model_list_is_narrowed_to_the_chat_and_image_models() {
         {"id": "black-forest-labs/flux.2-klein-4b", "object": "model"},
         {"id": "all-proxy-models", "object": "model"},
         {"id": "xiaomi/mimo-v2.6-pro", "object": "model"},
+        {"id": "moonshotai/kimi-k3.1-pro", "object": "model"},
         {"object": "model"},
     ]});
     let served = served_targets(&list);
@@ -658,7 +659,7 @@ fn the_model_list_is_narrowed_to_the_chat_and_image_models() {
         serde_json::json!([
             {"id": "z-ai/glm-5.3", "object": "model"},
             {"id": "black-forest-labs/flux.2-klein-4b", "object": "model"},
-            {"id": "xiaomi/mimo-v2.6-pro", "object": "model"},
+            {"id": "moonshotai/kimi-k3.1-pro", "object": "model"},
         ])
     );
     assert_eq!(

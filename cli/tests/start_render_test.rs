@@ -923,6 +923,7 @@ fn kubetee_chat_gate_admits_exactly_the_verifier_targets() {
         Some("minimax/h3"),
         Some("mistralai/mistral-large-4"),
         Some("ornith/ornith-1.5-397b"),
+        Some("xiaomi/mimo-v2.6-pro"),
         Some("black-forest-labs/flux.2-klein-4b"),
         Some("z-ai/glm-5.3,z-ai/glm-5.2"),
         Some(""),

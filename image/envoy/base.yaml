@@ -461,7 +461,6 @@ static_resources:
                               ["deepseek/deepseek-v4.1-flash-1017"] = true,
                               ["moonshotai/kimi-k3"] = true,
                               ["moonshotai/kimi-k3.1-pro"] = true,
-                              ["xiaomi/mimo-v2.6-pro"] = true,
                             },
                           }
 
