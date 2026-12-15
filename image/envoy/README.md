@@ -40,6 +40,9 @@ Docker after changing anything here.
    (`[0-9a-f]{64}`) to `x-litellm-session-id` after stripping all caller-supplied
    `x-litellm-*` headers. Upstream files list only the extra headers a route
    removes.
+   On the way back, Lua removes every `x-litellm-*` and `x-kubetee-*`
+   response header from KubeTEE responses, so the direct image and video
+   routes return the same header set as verified chat.
 4. **Slot config.** The Lua filter's `slot_config` table is generated from
    each upstream's `slots` block plus the `GM_<PROVIDER>_SLOT_IDS` variable
    that `gmcli slot-env` exported.
